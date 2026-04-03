@@ -1,0 +1,49 @@
+name: MeLiExplorer
+options:
+  bundleIdPrefix: com.meliexplorer
+  createIntermediateGroups: true
+targets:
+  MeLiExplorer:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: App
+      - path: Core
+        optional: true
+      - path: Features
+        optional: true
+      - path: Shared
+        optional: true
+      - path: Resources
+        optional: true
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        SWIFT_VERSION: 5.9
+        CODE_SIGN_STYLE: Automatic
+  MeLiExplorerTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tests
+        optional: true
+    dependencies:
+      - target: MeLiExplorer
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  MeLiExplorer:
+    build:
+      targets:
+        MeLiExplorer: [run, test, profile, analyze, archive]
+    test:
+      targets:
+        - MeLiExplorerTests
+    run:
+      executable: MeLiExplorer

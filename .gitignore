@@ -1,0 +1,29 @@
+# Xcode
+#
+# gitignore contributors: switch to the latest Xcode gitignore on GitHub
+# https://github.com/github/gitignore/blob/main/Global/Xcode.gitignore
+
+## User settings
+xcuserdata/
+
+## Build results
+build/
+DerivedData/
+
+## Project file
+# No ignoramos .xcodeproj porque no hemos forzado a todos a usar XcodeGen, 
+# pero idealmente se ignoraría si todos lo usan.
+# *.xcodeproj
+
+## Swift Package Manager
+.build/
+.swiftpm/
+
+## Misc
+.DS_Store
+*.swp
+*.lock
+
+## XcodeGen
+# Si quieres puedes ignorar el proyecto generado
+# MeLiExplorer.xcodeproj/
